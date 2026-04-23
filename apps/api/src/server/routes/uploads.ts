@@ -1,16 +1,22 @@
-import { UploadAsset } from "@bete/shared";
+import {
+  MAX_UPLOAD_IMAGES,
+  SUPPORTED_IMAGE_MIME_TYPES,
+  UploadAsset
+} from "@bete/shared";
 import { randomUUID } from "node:crypto";
 import { Router } from "express";
 import multer from "multer";
 
+import { env } from "../../config/env";
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 10 * 1024 * 1024,
-    files: 4
+    fileSize: env.MAX_UPLOAD_MB * 1024 * 1024,
+    files: MAX_UPLOAD_IMAGES
   },
   fileFilter: (_request, file, callback) => {
-    if (file.mimetype === "image/jpeg" || file.mimetype === "image/png") {
+    if (SUPPORTED_IMAGE_MIME_TYPES.includes(file.mimetype as UploadAsset["mimeType"])) {
       return callback(null, true);
     }
 
@@ -20,7 +26,7 @@ const upload = multer({
 
 export const uploadsRouter = Router();
 
-uploadsRouter.post("/", upload.array("images", 4), (request, response) => {
+uploadsRouter.post("/", upload.array("images", MAX_UPLOAD_IMAGES), (request, response) => {
   const files = request.files as Express.Multer.File[] | undefined;
 
   if (!files || files.length === 0) {
@@ -43,4 +49,3 @@ uploadsRouter.post("/", upload.array("images", 4), (request, response) => {
     note: "This starter validates uploads and returns temporary asset references. Persistent storage is the next integration step."
   });
 });
-

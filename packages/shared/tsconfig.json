@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "composite": true,
     "noEmit": false,
     "declaration": true,
     "emitDeclarationOnly": true,
@@ -10,4 +11,3 @@
     "src/**/*.ts"
   ]
 }
-

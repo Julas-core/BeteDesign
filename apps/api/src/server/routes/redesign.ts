@@ -1,4 +1,10 @@
-import { RedesignRequest, RedesignResult } from "@bete/shared";
+import {
+  EXPORT_FORMATS,
+  RedesignRequest,
+  RedesignResult,
+  ROOM_STYLE_IDS,
+  SUPPORTED_IMAGE_MIME_TYPES
+} from "@bete/shared";
 import { randomUUID } from "node:crypto";
 import { Router } from "express";
 import { z } from "zod";
@@ -12,14 +18,14 @@ const redesignRequestSchema = z.object({
       z.object({
         tempAssetId: z.string().min(1),
         fileName: z.string().min(1),
-        mimeType: z.enum(["image/jpeg", "image/png"]),
+        mimeType: z.enum(SUPPORTED_IMAGE_MIME_TYPES),
         sizeBytes: z.number().int().positive()
       })
     )
     .min(1, "Upload at least one room image."),
-  style: z.enum(["minimal", "modern", "gaming", "cozy", "scandinavian"]),
+  style: z.enum(ROOM_STYLE_IDS),
   customPrompt: z.string().trim().max(500).optional(),
-  exportFormat: z.enum(["png", "pdf"])
+  exportFormat: z.enum(EXPORT_FORMATS)
 });
 
 export const redesignRouter = Router();

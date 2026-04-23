@@ -1,3 +1,4 @@
+import { API_PATHS } from "@bete/shared";
 import cors from "cors";
 import express, { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
@@ -17,7 +18,7 @@ export function createApp() {
   );
   app.use(express.json({ limit: "10mb" }));
 
-  app.get("/api/v1/health", (_request, response) => {
+  app.get(API_PATHS.health, (_request, response) => {
     response.json({
       status: "ok",
       service: "bete-room-redesign-api",
@@ -25,9 +26,9 @@ export function createApp() {
     });
   });
 
-  app.use("/api/v1/styles", stylesRouter);
-  app.use("/api/v1/uploads", uploadsRouter);
-  app.use("/api/v1/redesigns", redesignRouter);
+  app.use(API_PATHS.styles, stylesRouter);
+  app.use(API_PATHS.uploads, uploadsRouter);
+  app.use(API_PATHS.redesigns, redesignRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
@@ -71,4 +72,3 @@ function errorHandler(
     retryable: true
   });
 }
-

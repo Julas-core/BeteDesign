@@ -39,6 +39,8 @@ npm install
 
 ```bash
 copy .env.example .env
+copy apps\\api\\.env.example apps\\api\\.env
+copy apps\\web\\.env.local.example apps\\web\\.env.local
 ```
 
 3. Start the API and web apps in separate terminals, or wire up the root workspace scripts once dependencies are installed:
@@ -54,6 +56,7 @@ npm run dev:web
 - [Requirements](docs/requirements.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
+- [Setup](docs/setup.md)
 
 ## Current Status
 

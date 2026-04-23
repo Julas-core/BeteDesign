@@ -2,6 +2,7 @@
   "name": "bete-design-room-redesign",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@10",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -11,10 +12,11 @@
     "dev:api": "npm --workspace @bete/api run dev",
     "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
     "typecheck": "npm --workspace @bete/shared run build && npm --workspace @bete/api run typecheck && npm --workspace @bete/web run typecheck",
+    "typecheck:workspace": "tsc -b --pretty false",
     "lint": "npm --workspace @bete/web run lint"
   },
   "devDependencies": {
-    "concurrently": "^9.0.1"
+    "concurrently": "^9.0.1",
+    "typescript": "^5.6.2"
   }
 }
-

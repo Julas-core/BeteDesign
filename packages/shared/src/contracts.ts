@@ -1,3 +1,23 @@
+export const ROOM_STYLE_IDS = [
+  "minimal",
+  "modern",
+  "gaming",
+  "cozy",
+  "scandinavian"
+] as const;
+
+export const EXPORT_FORMATS = ["png", "pdf"] as const;
+export const SUPPORTED_IMAGE_MIME_TYPES = ["image/jpeg", "image/png"] as const;
+export const MAX_UPLOAD_IMAGES = 4;
+export const DEFAULT_API_PORT = 4000;
+
+export const API_PATHS = {
+  health: "/api/v1/health",
+  styles: "/api/v1/styles",
+  uploads: "/api/v1/uploads",
+  redesigns: "/api/v1/redesigns"
+} as const;
+
 export const ROOM_STYLES = [
   {
     id: "minimal",
@@ -26,12 +46,14 @@ export const ROOM_STYLES = [
   }
 ] as const;
 
-export type RoomStyleId = (typeof ROOM_STYLES)[number]["id"];
+export type RoomStyleId = (typeof ROOM_STYLE_IDS)[number];
+export type ExportFormat = (typeof EXPORT_FORMATS)[number];
+export type SupportedImageMimeType = (typeof SUPPORTED_IMAGE_MIME_TYPES)[number];
 
 export type UploadAsset = {
   tempAssetId: string;
   fileName: string;
-  mimeType: "image/jpeg" | "image/png";
+  mimeType: SupportedImageMimeType;
   sizeBytes: number;
 };
 
@@ -46,7 +68,7 @@ export type RedesignRequest = {
   sourceAssets: UploadAsset[];
   style: RoomStyleId;
   customPrompt?: string;
-  exportFormat: "png" | "pdf";
+  exportFormat: ExportFormat;
 };
 
 export type RedesignResult = {
@@ -57,7 +79,7 @@ export type RedesignResult = {
   promptSummary: string;
   previewUrl: string | null;
   suggestions: string[];
-  exportFormat: "png" | "pdf";
+  exportFormat: ExportFormat;
 };
 
 export type ApiErrorPayload = {

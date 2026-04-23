@@ -11,7 +11,14 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
-    "baseUrl": "."
+    "baseUrl": ".",
+    "paths": {
+      "@bete/shared": [
+        "packages/shared/src/index.ts"
+      ],
+      "@bete/shared/*": [
+        "packages/shared/src/*"
+      ]
+    }
   }
 }
-

@@ -4,6 +4,7 @@ import { ROOM_STYLES, RoomStyleId } from "@bete/shared";
 import Image from "next/image";
 import { ChangeEvent, useEffect, useState, useTransition } from "react";
 
+import { publicEnv } from "../lib/env";
 import { MockRedesignResult, buildMockRedesignResult } from "../lib/mock-redesign";
 
 type LocalUpload = {
@@ -217,7 +218,7 @@ export default function HomePage() {
             </button>
             <p className="action-note">
               The current web scaffold runs a local mock plan so the UI can evolve before
-              we wire in the real AI service.
+              we wire in the real AI service. Expected API base: {publicEnv.apiBaseUrl}
             </p>
           </div>
         </div>

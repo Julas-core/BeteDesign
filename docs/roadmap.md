@@ -6,12 +6,12 @@ This roadmap keeps the uploaded PDF's six-week cadence but replaces generic desi
 
 ## Week 1: Project Setup and Revised Scope
 
-### Day 1
+### Day 1 [Completed]
 
 - Create repository structure
 - Initialize web and API applications
 
-### Day 2
+### Day 2 [Completed]
 
 - Set up workspace configuration and shared contracts
 - Add environment templates
